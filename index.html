@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Ember Cold Brew</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader"><p>Brewing</p><strong id="percent">0%</strong></div>
+<header><a href="#home">Shop</a><b>Morning Ember</b><a href="#join">Join</a></header>
+<button id="sound" type="button" aria-pressed="false">♪ Music: off</button>
+<canvas id="splash" aria-hidden="true"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main>
+  <section id="home" class="hero"><video id="bgvideo" src="videos/background.mp4" autoplay muted loop playsinline aria-hidden="true"></video><h1>WAKE SLOW.<br>SIP BOLD.</h1><p class="hint">Scroll to meet the flavours</p></section>
+
+  <section class="flavour" data-flavour="0">
+    <h2>CLASSIC<br>BLACK</h2>
+    <p>Clean, smooth cold brew with nothing added.</p><span class="price">₹199</span>
+  </section>
+  <section class="flavour right" data-flavour="1">
+    <h2>VANILLA<br>CLOUD</h2>
+    <p>Soft vanilla over a mellow cold brew.</p><span class="price">₹219</span>
+  </section>
+  <section class="flavour" data-flavour="2">
+    <h2>MOCHA<br>NIGHT</h2>
+    <p>Dark cocoa and coffee, rich but not heavy.</p><span class="price">₹229</span>
+  </section>
+
+  <section class="solid pour" id="pour">
+    <h3>Poured over ice</h3>
+    <video id="pourvideo" muted loop playsinline preload="auto" hidden></video>
+    <canvas id="pourcanvas" role="img" aria-label="A can pouring coffee into a glass of ice"></canvas>
+    <button id="again" type="button">Pour again</button>
+  </section>
+
+  <section class="solid story">
+    <h3 class="reveal">From bean to can</h3>
+    <div class="grid">
+      <article class="reveal"><h4>Pick</h4><p>Ripe coffee cherries are picked and dried.</p></article>
+      <article class="reveal"><h4>Roast</h4><p>The green beans are roasted to bring out flavour.</p></article>
+      <article class="reveal"><h4>Steep</h4><p>Ground coffee rests in cold water for many hours.</p></article>
+      <article class="reveal"><h4>Seal</h4><p>The brew is filtered, chilled and canned.</p></article>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><span>COLD BREW · SLOW STEEPED · COLD BREW · SLOW STEEPED · COLD BREW · SLOW STEEPED · </span></div>
+
+  <section class="solid faq">
+    <h3 class="reveal">Some answers</h3>
+    <details class="reveal"><summary>What is cold brew?</summary><p>Coffee steeped in cold water for many hours, which gives a smoother taste.</p></details>
+    <details class="reveal"><summary>Does it have caffeine?</summary><p>Yes. It is coffee, so it contains caffeine.</p></details>
+    <details class="reveal"><summary>How should I store it?</summary><p>Keep it chilled and follow the date on your can.</p></details>
+  </section>
+
+  <section id="join" class="solid join">
+    <h3 class="reveal">Get new flavours first</h3>
+    <form id="form" class="reveal"><input type="email" required placeholder="Your email address"><button>Submit</button></form>
+    <p id="note" aria-live="polite"></p>
+  </section>
+  <footer id="footer">
+    <nav><a href="#home">Shop</a><a href="#join">Join</a></nav>
+    <div id="playground">
+      <svg id="drops" viewBox="0 0 1000 300" role="img" aria-label="Morning Ember, with coffee drops that follow your finger or mouse">
+        <defs><filter id="goo" x="-20%" y="-50%" width="140%" height="200%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="12"/>
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/>
+        </filter></defs>
+        <text x="500" y="200" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs">Morning Ember</text>
+        <g id="blobs" filter="url(#goo)"></g>
+        <g id="shine"></g>
+      </svg>
+    </div>
+    <p>Move your mouse or finger over the name.</p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
