@@ -1,5 +1,7 @@
 # Morning Ember
 
+[View the live site on Vercel](https://coffee-starter.vercel.app/)
+
 A cold brew coffee website with a 3D can, scroll animations, a coffee splash transition, a pour-over-ice scene and touchable coffee drops.
 
 Built with HTML, CSS, JavaScript and Three.js.
